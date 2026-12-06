@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Axiom Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0B1F4B;--n2:#14306E;--g:#FFD500;--b:#0072B2;--bg:#F4F7FF;--m:#4A5A85;--ok:#007A55;--bad:#B3261E}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.6 Poppins,system-ui,sans-serif;color:var(--n);background:var(--bg)}
+a{color:inherit}[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}.sec{padding:64px 20px}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.12}h2{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:14px 26px;font:600 1rem Poppins,sans-serif;cursor:pointer;text-decoration:none;background:var(--n);color:#fff}
+.btn.g{background:var(--g);color:var(--n)}.btn.o{background:transparent;border:2px solid #fff;color:#fff}.btn.sm{padding:9px 18px;font-size:.9rem}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.bn{background:var(--g);text-align:center;padding:8px 16px;font-weight:600}
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 14px #0b1f4b14}
+.nav{display:flex;align-items:center;gap:18px;height:68px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.2rem;margin-right:auto}
+.nav a.l{text-decoration:none;font-weight:500;color:var(--m)}@media(max-width:760px){.nav a.l{display:none}}
+.hero{background:radial-gradient(circle at 85% 20%,#1f4aa8 0,transparent 45%),var(--n);color:#fff;padding:84px 20px 72px}
+.hero p{max-width:620px;margin:18px 0 28px;font-size:1.15rem;color:#dce6ff}.chip{display:inline-block;background:var(--g);color:var(--n);font-weight:700;font-size:.85rem;padding:6px 16px;border-radius:99px;margin-bottom:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:40px;color:#dce6ff;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:26px}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 6px 24px #0b1f4b12}
+.card .ic{font-size:2rem}.card h3{margin:6px 0 2px}.card small,.sub{color:var(--m)}.fee{margin-top:10px;font-weight:600;color:var(--b)}
+.steps{counter-reset:s}.steps .card::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--g);font-weight:700;margin-bottom:10px}
+details{background:#fff;border-radius:16px;padding:16px 20px;margin-top:12px;box-shadow:0 4px 16px #0b1f4b0d}summary{font-weight:600;cursor:pointer}details p{margin-top:8px;color:var(--m)}
+form{display:grid;gap:14px;max-width:640px;margin-top:22px}label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:13px 14px;border:2px solid #c9d4f0;border-radius:12px;background:#fff;color:var(--n);width:100%}
+.hp{position:absolute;left:-9999px}.msg{font-weight:600;margin-top:6px}.err{color:var(--bad)}
+footer{background:var(--n);color:#c9d6ff;text-align:center;padding:34px 20px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:#25D366;color:#073b1b;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 8px 22px #0006;text-decoration:none}
+/* portal */
+#portal{min-height:100vh}.lg{max-width:420px;margin:8vh auto;padding:0 20px}.lg .card{padding:30px}
+.top{background:var(--n);color:#fff;padding:12px 0}.top .wrap{display:flex;align-items:center;gap:12px}.top .btn{margin-left:auto}
+main{max-width:900px;margin:auto;padding:24px 20px 110px}main h3{margin:26px 0 10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;max-width:900px;margin:auto}
+.tabs button{border:0;background:#fff;border-radius:99px;padding:10px 18px;font:600 .92rem Poppins,sans-serif;color:var(--n);white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px #0b1f4b14}.tabs button.on{background:var(--n);color:#fff}
+@media(max-width:760px){.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;max-width:none;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0b1f4b22;z-index:25}.tabs button{box-shadow:none;padding:9px 12px;font-size:.8rem}}
+.next{background:var(--n);color:#fff}.next small{color:var(--g);font-weight:700}.next h3{margin:4px 0}
+.list{display:grid;gap:10px}.it{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 3px 12px #0b1f4b0d}.it p{color:var(--m);font-size:.95rem}
+.pill{display:inline-block;border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:700;background:#e3ebff}.pill.Paid,.pill.Present{background:#d4f3e6;color:var(--ok)}.pill.Unpaid,.pill.Overdue,.pill.Absent{background:#ffe0dd;color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.stats .card b{font-size:1.9rem;display:block}
+dialog{border:0;border-radius:20px;padding:26px;max-width:480px;color:var(--n)}.tool{display:grid;gap:10px;margin-bottom:12px}
+@media print{body *{visibility:hidden}#rc,#rc *{visibility:visible}#rc{position:absolute;left:0;top:0;width:100%;box-shadow:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#0B1F4B" stroke="#FFD500" stroke-width="6"/><ellipse cx="50" cy="50" rx="40" ry="14" transform="rotate(-25 50 50)" fill="none" stroke="#3DC8FF" stroke-width="3"/><path d="M30 72 50 26 70 72M39 56h22" fill="none" stroke="#FFD500" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<div id="site">
+<div id="bn" class="bn" hidden></div>
+<header><div class="wrap nav"><a class="brand" href="#"><svg width="40" height="40"><use href="#lg"/></svg><b class="sn">Axiom Academy</b></a>
+<a class="l" data-f="ShowCourses" href="#courses">Courses</a><a class="l" data-f="ShowHowItWorks" href="#how">How it works</a><a class="l" data-f="ShowFAQ" href="#faq">FAQ</a><a class="l" data-f="ShowFreeTrial" href="#contact">Free trial</a>
+<button class="btn g sm" data-f="ShowPortal" onclick="openPortal()">Portal login</button></div></header>
+<section class="hero"><div class="wrap"><span class="chip" id="hc"></span><h1 id="ht"></h1><p id="hx"></p>
+<div class="cta"><a class="btn g" id="pb" href="#contact"></a><a class="btn o wa" id="cb" target="_blank" rel="noopener"></a></div>
+<div class="facts" id="fc"></div></div></section>
+<section id="about" class="sec wrap" hidden><h2 id="at"></h2><p class="sub" id="ax" style="max-width:720px;font-size:1.1rem;white-space:pre-line"></p></section>
+<section id="courses" class="sec wrap" data-f="ShowCourses"><h2 id="ct"></h2><p class="sub" id="cx"></p><div id="cg" class="grid"></div></section>
+<section id="how" class="sec wrap" data-f="ShowHowItWorks"><h2>How it works</h2><div class="grid steps" id="sg"></div></section>
+<section id="rv" class="sec wrap" hidden><h2>What families say</h2><div id="rg" class="grid"></div></section>
+<section id="faq" class="sec wrap" data-f="ShowFAQ"><h2>Questions</h2><div id="fq"></div></section>
+<section id="contact" class="sec wrap" data-f="ShowFreeTrial"><h2 id="ftt"></h2><p class="sub" id="ftx"></p>
+<form id="ef"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>WhatsApp number (with country code) or email<input name="contact" required maxlength="100"></label>
+<label>Country<select name="country" id="fcn"></select></label>
+<label>Student level<select name="level" id="fl"></select></label>
+<label>Subject<select name="subject" id="fs"></select></label>
+<label>Message (optional)<textarea name="message" rows="3" maxlength="500"></textarea></label>
+<label id="cl" style="display:flex;gap:10px;align-items:flex-start;font-weight:500" hidden><input type="checkbox" name="consent" style="width:auto;margin-top:5px"><span id="ctx"></span></label>
+<button class="btn g" id="eb">Send request</button><div id="em" class="msg" role="status"></div></form></section>
+<footer><b class="sn">Axiom Academy</b><p id="ft"></p><p id="pvw" hidden><a href="#" id="pv">Privacy notice</a></p><dialog id="pd"><p id="ptx" style="white-space:pre-line"></p><br><button class="btn sm" onclick="pd.close()">Close</button></dialog><p>© <span id="yr"></span></p></footer>
+<a class="fab wa" data-f="ShowWhatsAppButton" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+</div>
+
+<div id="portal" hidden>
+<div id="lgv" class="lg"><button class="btn sm" onclick="show('site')">← Back to website</button>
+<div class="card" style="margin-top:18px"><svg width="52" height="52"><use href="#lg"/></svg><h2>Portal login</h2><p class="sub">Students, parents and staff</p>
+<form id="lf"><label>Your ID<input id="li" required autocomplete="username" placeholder="e.g. S001" autocapitalize="characters"></label>
+<label>Password<input id="lp" type="password" required autocomplete="current-password"></label>
+<button class="btn g" id="lb">Sign in</button><div id="le" class="msg err" role="alert"></div></form>
+<p class="sub" style="margin-top:14px;font-size:.9rem">Forgot your password? <a class="wa" target="_blank" rel="noopener"><b>Message us on WhatsApp</b></a></p></div></div>
+<div id="app" hidden><div class="top"><div class="wrap"><svg width="34" height="34"><use href="#lg"/></svg><b class="sn">Axiom Academy</b><button class="btn g sm" onclick="out()">Log out</button></div></div>
+<nav class="tabs" id="tb"></nav><main id="mv"></main></div></div>
+
+<script src="config.js"></script>
+<script>
+const API=window.API_URL||"";
+const D={SiteName:"Axiom Academy",Tagline:"Online Maths & Science Tutoring",WhatsApp:"2349126259221",PrimaryColor:"#0B1F4B",AccentColor:"#FFD500",Currency:"£",HeroChip:"UK • USA • Canada • Australia",HeroTitle:"Confident learners. Better grades.",HeroText:"Live online lessons in Maths, Physics, Chemistry and Biology for students in the UK, USA, Canada, Australia and beyond.",Facts:"Live online lessons|Friendly expert tutors|Progress shared with parents",TrialButtonText:"Book a FREE trial class",ContactButtonText:"💬 WhatsApp us",CoursesTitle:"What we teach",CoursesText:"Maths and Science for every level, from ages 5 to IGCSE.",FormTitle:"Book your FREE trial class",FormText:"Tell us a little and we will reply on WhatsApp or email.",AboutTitle:"About us",FormCountries:"United Kingdom,United States,Canada,Australia,Nigeria,Other",FormLevels:"Juniors (ages 5–11),IGCSE,Other school level",FormSubjects:"Mathematics,Physics,Chemistry,Biology,IGCSE Physics,IGCSE Chemistry,IGCSE Biology,Not sure yet"};
+const DS=[["Get in touch","Message us or send the form."],["Meet your tutor","A live online class to find the right level and goals."],["Learn and track progress","Lessons, homework, attendance and progress in your portal."]].map(s=>({Title:s[0],Text:s[1]}));
+const DC=[["🧒","Juniors Maths & Science","Ages 5–11"],["📘","Mathematics","All levels"],["⚛️","Physics","All levels"],["🧪","Chemistry","All levels"],["🧬","Biology","All levels"],["🎓","IGCSE Sciences","Physics • Chemistry • Biology"]].map(c=>({Icon:c[0],Name:c[1],Level:c[2]}));
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https?:\/\//i.test(u)?esc(u):"#";
+const call=(a,d={})=>(!API||API.includes("PASTE"))?Promise.resolve({ok:false,msg:"Website not connected yet."}):fetch(API,{method:"POST",body:JSON.stringify({a,...d})}).then(r=>r.json()).catch(()=>({ok:false,msg:"Connection problem. Please try again."}));
+let C=D,T=sessionStorage.getItem("t"),P=null,wa="";
+const show=v=>{$("#site").hidden=v!="site";$("#portal").hidden=v!="portal";scrollTo(0,0)};
+const on=k=>String(C[k]??"yes").toLowerCase()!=="no";
+const fill=(id,v,d)=>$(id).innerHTML=(v||d).split(",").map(o=>o.trim()).filter(Boolean).map(o=>`<option>${esc(o)}</option>`).join("");
+function paint(c,x){C={...D,...c};["PrimaryColor","AccentColor"].forEach(k=>C[k]=c[k]||D[k]);const cs=x.courses,fq=x.faq,st=x.steps,rv=x.reviews||[],tr=on("ShowFreeTrial"),R=document.documentElement.style;
+ document.title=C.SiteName+" | "+C.Tagline;$$(".sn").forEach(e=>e.textContent=C.SiteName);R.setProperty("--n",C.PrimaryColor);R.setProperty("--g",C.AccentColor);
+ $("#ht").textContent=C.HeroTitle;$("#hx").textContent=C.HeroText;$("#hc").textContent=C.HeroChip;$("#hc").hidden=!C.HeroChip;$("#yr").textContent=new Date().getFullYear();
+ wa="https://wa.me/"+String(C.WhatsApp).replace(/\D/g,"");$$(".wa").forEach(a=>a.href=wa+"?text="+encodeURIComponent("Hello "+C.SiteName+", I would like to know more."));
+ $("#fc").innerHTML=String(C.Facts).split("|").filter(Boolean).map(f=>"<span>✔ "+esc(f.trim())+"</span>").join("");
+ $("#pb").textContent=C.TrialButtonText;$("#pb").hidden=!tr;$("#cb").textContent=C.ContactButtonText;$("#cb").className="btn wa "+(tr?"o":"g");
+ $("#ct").textContent=C.CoursesTitle;$("#cx").textContent=C.CoursesText;$("#ftt").textContent=C.FormTitle;$("#ftx").textContent=C.FormText;
+ fill("#fcn",C.FormCountries,D.FormCountries);fill("#fl",C.FormLevels,D.FormLevels);fill("#fs",C.FormSubjects,D.FormSubjects);
+ $("#at").textContent=C.AboutTitle||"About us";$("#ax").textContent=C.AboutText;$("#ctx").textContent=C.ConsentText||"";$("#cl").hidden=!C.ConsentText;$("#cl input").required=!!C.ConsentText;$("#pvw").hidden=!C.PrivacyText;
+ $("#ft").textContent=(C.FooterText||C.Tagline)+(C.Email?" • "+C.Email:"");const b=$("#bn");b.hidden=!C.Banner;b.textContent=C.Banner;
+ $("#cg").innerHTML=cs.map(c=>`<div class="card"><div class="ic">${esc(c.Icon)}</div><h3>${esc(c.Name)}</h3><small>${esc(c.Level)}</small><p style="margin-top:8px;color:var(--m)">${esc(c.Description||"")}</p><div class="fee">${c.Fee?esc(C.Currency)+esc(c.Fee)+(c.FeePeriod?" / "+esc(c.FeePeriod):""):"Message us for fees"}</div></div>`).join("");
+ $("#sg").innerHTML=st.map(s=>`<div class="card"><h3>${esc(s.Title)}</h3><small>${esc(s.Text)}</small></div>`).join("");
+ $("#rg").innerHTML=rv.map(r=>`<div class="card"><p>“${esc(r.Text)}”</p><br><b>${esc(r.Name)}</b><br><small>${esc(r.Role)}</small></div>`).join("");
+ $("#fq").innerHTML=fq.map(f=>`<details><summary>${esc(f.Question)}</summary><p>${esc(f.Answer)}</p></details>`).join("");
+ $$("[data-f]").forEach(e=>e.hidden=!on(e.dataset.f));
+ if(!cs.length)$("#courses").hidden=true;if(!fq.length)$("#faq").hidden=true;if(!st.length)$("#how").hidden=true;
+ $("#rv").hidden=!rv.length||!on("ShowTestimonials");$("#about").hidden=!C.AboutText;
+ if(/^https:\/\/embed\.tawk\.to\//.test(C.TawkURL||"")&&!window.tk){window.tk=1;window.Tawk_API=window.Tawk_API||{};window.Tawk_LoadStart=new Date();const s=document.createElement("script");s.async=true;s.src=C.TawkURL;s.charset="UTF-8";s.setAttribute("crossorigin","*");document.head.appendChild(s)}}
+(async()=>{const r=await call("site");r.ok?paint(r.cfg,r):paint({},{courses:DC,faq:[],steps:DS});if(T)openPortal()})();
+
+$("#pv").onclick=e=>{e.preventDefault();$("#ptx").textContent=C.PrivacyText;$("#pd").showModal()};
+$("#ef").onsubmit=async e=>{e.preventDefault();const b=$("#eb"),m=$("#em"),f=Object.fromEntries(new FormData(e.target));b.disabled=true;b.textContent="Sending…";
+ const r=await call("enquire",f);b.disabled=false;b.textContent="Send request";
+ if(r.ok){e.target.reset();m.className="msg";m.innerHTML="✅ Thank you! We will contact you soon. Want a faster reply? <a href='"+wa+"' target='_blank' rel='noopener'><b>Chat on WhatsApp</b></a>"}
+ else{m.className="msg err";m.innerHTML=esc(r.msg||"Something went wrong.")+" You can also <a href='"+wa+"' target='_blank' rel='noopener'><b>message us on WhatsApp</b></a>."}};
+
+/* portal */
+const openPortal=()=>{show("portal");T?load():($("#lgv").hidden=false)};
+$("#lf").onsubmit=async e=>{e.preventDefault();const b=$("#lb");b.disabled=true;b.textContent="Signing in…";const r=await call("login",{id:$("#li").value,pw:$("#lp").value});b.disabled=false;b.textContent="Sign in";
+ if(!r.ok){$("#le").textContent=r.msg||"Could not sign in.";return}T=r.t;sessionStorage.setItem("t",T);$("#lp").value="";$("#le").textContent="";load()};
+async function load(){const r=await call("me",{t:T});if(!r.ok){out(true);return}P=r;$("#lgv").hidden=true;$("#app").hidden=false;go("home")}
+function out(expired){if(T&&!expired)call("logout",{t:T});T=null;P=null;sessionStorage.removeItem("t");$("#app").hidden=true;$("#lgv").hidden=false;$("#le").textContent=expired?"Session ended. Please sign in again.":""}
+const TB={home:"🏠 Home",lessons:"📅 Lessons",learn:"📈 Learning",fees:"💳 Fees",results:"📝 Results",mark:"✏️ Mark",account:"👤 Account",people:"👥 Students",admin:"⚙️ Admin"};
+const tabs=()=>{const r=P.user.role,s=r=="staff"||r=="admin";return["home","lessons",...(on("ShowResults")?["results"]:[]),"learn",...(r=="parent"&&on("ShowFees")?["fees"]:[]),...(s?["mark","people"]:[]),...(r=="admin"?["admin"]:[]),"account"]};
+function go(t){$("#tb").innerHTML=tabs().map(k=>`<button class="${k==t?"on":""}" onclick="go('${k}')">${TB[k]}</button>`).join("");$("#mv").innerHTML=V[t]();scrollTo(0,0)}
+const fmt=s=>s.utc?new Date(s.utc).toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):s.date+" "+s.time;
+const join=s=>s.link?`<a class="btn g sm" style="margin-top:10px" href="${safe(s.link)}" target="_blank" rel="noopener">Join lesson</a>`:"";
+const list=(a,e)=>a.length?`<div class="list">${a.map(i=>`<div class="it">${i}</div>`).join("")}</div>`:`<p class="sub">${e}</p>`;
+let RS="",RT="",MA="",AT="";
+const gr=p=>(P.gs.find(x=>p>=x.m)||{}).g||"";
+const avg=a=>{const v=a.filter(r=>r.pct!==null&&["Marked","Late"].includes(r.st)),w=v.reduce((s,r)=>s+r.w,0);return w?Math.round(v.reduce((s,r)=>s+r.pct*r.w,0)/w*10)/10:null};
+const rline=r=>`<b>${esc(r.title)}</b> <span class="pill">${esc(r.type)}</span> ${r.st=="Marked"||r.st=="Late"?"":`<span class="pill Absent">${esc(r.st)}</span>`}<p style="font-size:1.1rem"><b>${r.marks!==""?esc(r.marks)+(r.max?" / "+esc(r.max):""):""}</b>${r.pct!==null?" · "+r.pct+"%":""}${r.grade?" · Grade <b>"+esc(r.grade)+"</b>":""}</p>${r.fb?`<p>💬 ${esc(r.fb)}</p>`:""}<small>${esc(r.subject)}${r.term?" · "+esc(r.term):""} · ${esc(r.name)}</small>`;
+const todo=()=>P.todo.length?`<h3>To do</h3>`+list(P.todo.slice(0,6).map(t=>`<b>${esc(t.title)}</b> <span class="pill">${esc(t.type)}</span><p>${esc(t.subject)}${t.due?" · due "+esc(t.due):""}</p>${t.ins?`<p>${esc(t.ins)}</p>`:""}${t.link?`<a class="btn g sm" style="margin-top:8px" href="${safe(t.link)}" target="_blank" rel="noopener">Open</a>`:""}`),""):"";
+async function refresh(){const r=await call("me",{t:T});if(r.ok)P=r}
+async function saveM(){const rows={};$$("[data-k]").forEach(e=>{(rows[e.dataset.s]=rows[e.dataset.s]||{sid:e.dataset.s})[e.dataset.k]=e.value});const r=await call("save",{t:T,kind:"marks",id:MA,rows:Object.values(rows)});$("#sm").className="msg"+(r.ok?"":" err");$("#sm").textContent=r.ok?"✅ Saved ("+r.n+")":"⚠ "+(r.msg||"Could not save");if(r.ok)refresh()}
+async function saveA(){const rows=[...$$("[data-a]")].map(e=>({sid:e.dataset.a,st:e.value}));const r=await call("save",{t:T,kind:"att",id:AT,rows});$("#sa").className="msg"+(r.ok?"":" err");$("#sa").textContent=r.ok?"✅ Saved ("+r.n+")":"⚠ "+(r.msg||"Could not save");if(r.ok)refresh()}
+async function cp(e){e.preventDefault();const r=await call("chpw",{t:T,op:$("#op").value,np:$("#np").value});$("#cm").className="msg"+(r.ok?"":" err");$("#cm").textContent=r.ok?"✅ Password changed":(r.msg||"Could not change password");if(r.ok)e.target.reset()}
+const V={
+home:()=>{const s=P.sessions[0];return`<h2>Hello, ${esc(P.user.name.split(" ")[0])} 👋</h2><div class="card next" style="margin-top:14px">${s?`<small>NEXT LESSON</small><h3>${esc(s.title)}</h3><p>${esc(fmt(s))} · your local time</p><p>${esc(s.topic)}</p>${join(s)}`:"<h3>No upcoming lessons yet</h3><p>New lessons will appear here.</p>"}</div>${todo()}<h3>Announcements</h3>${list(P.ann.map(a=>`<b>${esc(a.Title)}</b><p>${esc(a.Message)}</p><small>${esc(a.Date)}</small>`),"No announcements right now.")}`},
+lessons:()=>`<h2>Upcoming lessons</h2><p class="sub">Times shown in your local time (${Intl.DateTimeFormat().resolvedOptions().timeZone}).</p><br>`+list(P.sessions.map(s=>`<b>${esc(s.title)}</b> <span class="pill">${esc(s.tutor)}</span><p>${esc(fmt(s))}${s.topic?" · "+esc(s.topic):""}</p>${join(s)}`),"No upcoming lessons yet.")+`<h3>Past lessons</h3>`+list(P.past.map(s=>`<b>${esc(s.title)}</b><p>${esc(s.date)}${s.topic?" · "+esc(s.topic):""}</p>${s.notes?`<p>📝 ${esc(s.notes)}</p>`:""}`),"Past lessons and notes will appear here."),
+learn:()=>`<h2>Learning</h2><h3>Tutor notes</h3>`+list(P.prog.map(p=>`<b>${esc(p.Subject)} – ${esc(p.Topic)}</b> ${p.Score?`<span class="pill">${esc(p.Score)}</span>`:""}<p>${esc(p.Comment)}</p><small>${esc(p.Date)} · ${esc(p.Student)}</small>`),"Notes from tutors will appear here.")+(on("ShowAttendance")?`<h3>Attendance</h3>`+P.rate.map(x=>`<p><b>${esc(x.name)}</b>: <span class="pill ${x.pct>=80?"Present":"Absent"}">${x.pct}% attended</span></p>`).join("")+list(P.att.map(a=>`<span class="pill ${esc(a.Status)}">${esc(a.Status)}</span> ${esc(a.Date)} · ${esc(a.Student)}<p>${esc(a.Note)}</p>`),"No attendance records yet."):"")+`<h3>Homework & resources</h3>`+(P.hw?`<p><a class="btn g sm" href="${safe(P.hw)}" target="_blank" rel="noopener">📤 Submit homework</a></p><br>`:"")+list(P.res.map(r=>`<a href="${safe(r.Link)}" target="_blank" rel="noopener"><b>${esc(r.Title)}</b></a> <span class="pill">${esc(r.Type)}</span><p>${esc(r.Date)}</p>`),"No resources yet."),
+fees:()=>{const due=P.pay.filter(p=>p.Status!="Paid").reduce((s,p)=>s+(parseFloat(p.Amount)||0),0);return`<h2>Fees</h2><div class="card" style="margin:14px 0"><small>Balance to pay</small><b style="font-size:2rem;display:block">${esc(P.cur)}${due}</b></div>${P.payinfo?`<div class="card" style="margin-bottom:14px"><b>How to pay</b><p style="white-space:pre-line">${esc(P.payinfo)}</p></div>`:""}`+list(P.pay.map(p=>`<b>${esc(p.Description)}</b> <span class="pill ${esc(p.Status)}">${esc(p.Status)}</span><p>${esc(P.cur)}${esc(p.Amount)} · due ${esc(p.DueDate)} · ${esc(p.Student)}</p>${p.PayLink&&p.Status!="Paid"?`<a class="btn g sm" style="margin-top:8px" href="${safe(p.PayLink)}" target="_blank" rel="noopener">Pay now</a>`:""}`),"No payment records yet.")},
+results:()=>`<h2>Results</h2>${todo()}<h3>Marks & feedback</h3>`+list(P.results.map(rline),"Marks will appear here once your tutor has marked your work.")+(on("ShowReportCard")&&P.results.length?`<br><button class="btn" onclick="go('report')">📄 View report card</button>`:""),
+report:()=>{const ids=[...new Set(P.results.map(r=>r.student))];RS=ids.includes(RS)?RS:ids[0];const terms=[...new Set(P.results.filter(r=>r.student==RS).map(r=>r.term||"All"))];RT=terms.includes(RT)?RT:terms[0];
+ const rs=P.results.filter(r=>r.student==RS&&(r.term||"All")==RT),subs=[...new Set(rs.map(r=>r.subject))],o=avg(rs),cm=P.rc.find(c=>c.StudentID==RS&&c.Term==RT),at=(P.rate.find(x=>x.id==RS)||{}).pct;
+ return`<div class="tool"><button class="btn sm" onclick="go('results')">← Back</button><select onchange="RS=this.value;go('report')">${ids.map(i=>`<option value="${esc(i)}" ${i==RS?"selected":""}>${esc((P.results.find(r=>r.student==i)||{}).name)}</option>`).join("")}</select><select onchange="RT=this.value;go('report')">${terms.map(t=>`<option ${t==RT?"selected":""}>${esc(t)}</option>`).join("")}</select><button class="btn g sm" onclick="print()">🖨 Print / Save as PDF</button></div><div id="rc" class="card"><h2>${esc(C.SiteName)}</h2><p class="sub">Progress report · ${esc(RT)}</p><h3>${esc((rs[0]||{}).name)}</h3>`+subs.map(s=>{const x=rs.filter(r=>r.subject==s),a=avg(x);return`<h3>${esc(s)}${a!==null?" – "+a+"% ("+gr(a)+")":""}</h3>`+list(x.map(r=>`<b>${esc(r.title)}</b>: ${esc(r.marks)}${r.max?"/"+esc(r.max):""}${r.pct!==null?" ("+r.pct+"%)":""} ${esc(r.grade)}${r.fb?`<p>${esc(r.fb)}</p>`:""}`),"")}).join("")+`<h3>Overall: ${o!==null?o+"% · Grade "+gr(o):"–"}</h3>${at!==undefined?`<p>Attendance: ${at}%</p>`:""}${cm?`<p><b>Tutor comment:</b> ${esc(cm.Comment)}</p>`:""}</div>`},
+mark:()=>{const m=P.mark||[],a=P.attl||[];MA=m.some(x=>x.id==MA)?MA:(m[0]||{}).id;AT=a.some(x=>x.id==AT)?AT:(a[0]||{}).id;const A=m.find(x=>x.id==MA),S=a.find(x=>x.id==AT);
+ return`<h2>Mark work</h2>`+(A?`<select onchange="MA=this.value;go('mark')">${m.map(x=>`<option value="${esc(x.id)}" ${x.id==MA?"selected":""}>${esc(x.title)}</option>`).join("")}</select><p class="sub" style="margin:8px 0">${A.max?"Out of "+esc(A.max)+".":"No numeric mark: use grade and feedback."} Leave a row empty to skip it. Status Draft keeps it hidden from families.</p>`+list(A.rows.map(r=>`<b>${esc(r.name)}</b><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px"><input data-k="marks" data-s="${esc(r.sid)}" placeholder="Marks" inputmode="decimal" value="${esc(r.marks)}"><input data-k="grade" data-s="${esc(r.sid)}" placeholder="Grade (optional)" value="${esc(r.grade)}"><select data-k="st" data-s="${esc(r.sid)}">${["Marked","Draft","Late","Missing","Excused"].map(o=>`<option ${o==r.st?"selected":""}>${o}</option>`).join("")}</select></div><input data-k="fb" data-s="${esc(r.sid)}" placeholder="Feedback comment" style="margin-top:8px" value="${esc(r.fb)}">`),"No students enrolled in this class.")+`<br><button class="btn g" onclick="saveM()">Save marks</button> <span id="sm" class="msg"></span>`:`<p class="sub">No assessments yet. Add one in the Assessments tab of the sheet.</p>`)+`<h2 style="margin-top:36px">Take attendance</h2>`+(S?`<select onchange="AT=this.value;go('mark')">${a.map(x=>`<option value="${esc(x.id)}" ${x.id==AT?"selected":""}>${esc(x.title)}</option>`).join("")}</select><br><br>`+list(S.rows.map(r=>`<b>${esc(r.name)}</b><select data-a="${esc(r.sid)}" style="margin-top:8px">${["","Present","Absent","Late","Excused"].map(o=>`<option ${o==r.st?"selected":""}>${o}</option>`).join("")}</select>`),"No students enrolled in this class.")+`<br><button class="btn g" onclick="saveA()">Save attendance</button> <span id="sa" class="msg"></span>`:`<p class="sub">No past lessons yet.</p>`)},
+account:()=>`<h2>My account</h2><p class="sub">${esc(P.user.name)} · ${esc(P.user.role)}</p><div class="card" style="margin-top:14px;max-width:420px"><h3>Change password</h3><form onsubmit="cp(event)"><label>Current password<input id="op" type="password" required autocomplete="current-password"></label><label>New password (8+ characters)<input id="np" type="password" required minlength="8" autocomplete="new-password"></label><button class="btn g">Save new password</button><div id="cm" class="msg"></div></form></div>`,
+people:()=>`<h2>Students</h2><br>`+list(P.students.map(s=>`<b>${esc(s.name)}</b> <span class="pill">${esc(s.id)}</span>`),"No students enrolled yet."),
+admin:()=>{const s=P.stats;return`<h2>Admin</h2><div class="stats" style="margin:14px 0">${[["Students",s.students],["Staff",s.staff],["Parents",s.parents],["New enquiries",s.enquiries],["Fees unpaid",P.cur+s.due]].map(x=>`<div class="card"><b>${esc(x[1])}</b>${x[0]}</div>`).join("")}</div><a class="btn g" href="${safe(P.sheet)}" target="_blank" rel="noopener">Open Google Sheet to edit everything</a><p class="sub" style="margin-top:14px">Add users, lessons, fees and announcements in the sheet. The website updates instantly.</p>`}};
+</script></body></html>
